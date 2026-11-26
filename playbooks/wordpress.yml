@@ -1,0 +1,32 @@
+---
+- name: first ansible playbook
+  hosts: automationserver
+  become: false
+
+  tasks:
+
+  # Displays a message in the terminal.
+    - name: dislay welcome message
+      ansible.builtin.debug:
+        msg: "starting wordpress"
+
+
+    - name: check server hostname 
+    #  Executes the Linux hostname command on the managed server.
+      command: hostname  
+      # This captures the output returned by the command and stores it in a variable.
+      register: server_hostname   
+
+      # Displays the standard output of the previous command.
+      # This is an important concept: we can capture the output of one task and use it in another task.
+    - name: display server hostname
+      debug:
+        var: server_hostname.stdout
+
+    - name: execute uptime
+      command: uptime
+      register: server_uptime
+
+    - name: display the output
+      debug:
+        msg: "uptime: {{server_uptime.stdout}}"

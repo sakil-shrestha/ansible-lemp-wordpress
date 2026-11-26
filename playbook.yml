@@ -1,0 +1,9 @@
+---
+- name: "deploying wordpress through lemp-stack"
+  hosts: automationserver
+  become: true
+  roles:
+    - wordpress
+    - nginx
+    - php
+    - mysql
