@@ -1,11 +1,50 @@
 # #SPDX-License-Identifier: MIT-0
-# ---
-# - name: "installing php"
-#   tasks:
-#    - name: "installing php"
-#      apt:
-#       name: php-fpm
-#       state: present
+---
+- name: update apt packages
+  apt:
+    update_cache: true
+    cache_valid_time: 3600
+  
+- name: install php and required extensions
+  apt:
+    name: "{{php_packages}}"
+    state: present
 
-#    - name: "installing php extensions"
+- name: get php installed version
+  command:
+    argv:
+      - php
+      - -r
+      - 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION; '
+  register: php_version
+
+- name: start and enable php service
+  service: 
+   name: "php{{php_version.stdout}}-fpm"
+   state: started
+   enabled: true
+
+- name: verif php version
+  command:
+    argv:
+      - php
+      - --version
+  register: php_version_output
+  changed_when: false
+
+- name: display php version
+  debug:
+    msg: "{{php_version_output.stdout}}"
+
+- name: check php extensions
+  command:
+    argv:
+      - php
+      - -m
+  register: php_module
+  changed_when: false
+
+- name: display php module
+  debug:
+    msg: "{{php_module.stdout}}"
      

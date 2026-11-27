@@ -8,6 +8,8 @@
        - mysql
 
     - role: php
+      tags:
+        - php
 
     - role: nginx
 

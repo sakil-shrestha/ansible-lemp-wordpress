@@ -3,3 +3,14 @@
 php_packages: 
   - php-fpm
   - php-mysql
+  - php-curl
+  - php-gd
+  - php-intl
+  - php-mbstring
+  - php-bcmath
+  - php-xml
+  - php-zip
+
+php_service: php-fpm
+
+
