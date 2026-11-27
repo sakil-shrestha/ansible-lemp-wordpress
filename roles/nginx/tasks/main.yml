@@ -1,0 +1,13 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: display nginx role execution
+  debug:
+    msg: "package: {{nginx_package}} and service: {{nginx_service}}"
+
+- name: register server ip address
+  command: ip a
+  register: server_ip
+
+- name: display server ip
+  debug:
+    var: server_ip.stdout
