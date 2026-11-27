@@ -1,5 +1,8 @@
 #SPDX-License-Identifier: MIT-0
 ---
-msyql_package: mysql
-mysql_service: msyql
+
+mysql_package: mysql-server
+mysql_service: mysql
 mysql_database: wordpress_db
+mysql_user: wordpress_user
+mysql_user_host: localhost

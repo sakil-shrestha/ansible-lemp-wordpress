@@ -1,3 +1,54 @@
 #SPDX-License-Identifier: MIT-0
 ---
-# tasks file for role/mysql
+
+- name: update apt packages
+  apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: install mysql server
+  apt:
+    name: "{{mysql_package}}"
+    state: present
+
+- name: start and enalble mysql server
+  service:
+    name: "{{mysql_service}}"
+    state: started
+    enabled: true
+
+- name: create wordpress database
+  command: 
+   argv:
+    - mysql
+    - --user=root
+    - --execute
+    - "CREATE DATABASE IF NOT EXISTS `{{mysql_database}}`; "
+  changed_when: false
+
+- name: create wordpress user
+  command:
+    argv:
+      - mysql 
+      - --user=root
+      - --execute
+      - "CREATE USER IF NOT EXISTS '{{mysql_user}}'@'{{mysql_user_host}}' IDENTIFIED BY '{{mysql_user_password}}';"
+  changed_when: false
+  no_log: true
+
+- name: grant all privileges to wordpress user
+  command:  
+    argv:
+      - mysql
+      - --user=root
+      - --execute
+      - "GRANT ALL PRIVILEGES ON `{{mysql_database}}`.* TO '{{mysql_user}}'@'{{mysql_user_host}}'; "
+  changed_when: false
+
+- name: verify mysql installation
+  command: mysql --version
+  register: mysql_version
+
+- name: display mysql version
+  debug:
+    msg: "{{mysql_version.stdout}}"

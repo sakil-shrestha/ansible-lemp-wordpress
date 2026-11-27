@@ -1,0 +1,4 @@
+---
+
+# We shouldn't store database passwords directly inside our role's tasks.
+mysql_user_password: "password123"
