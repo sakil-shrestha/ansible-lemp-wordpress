@@ -1,4 +1,11 @@
 #SPDX-License-Identifier: MIT-0
 ---
 wordpress_directory: /var/www/html/wordpress
-wprdpress_download_url: https://wordpress.org/latest.tar.gz
+wordpress_download_url: https://wordpress.org/latest.tar.gz
+
+wordpress_owner: www-data
+wordpress_group: www-data
+
+wordpress_db_name: wordpress_database
+wordpress_db_user: wordpress_user
+wordpress_db_host: localhost

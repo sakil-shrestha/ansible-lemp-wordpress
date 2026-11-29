@@ -1,3 +1,67 @@
 #SPDX-License-Identifier: MIT-0
 ---
-# tasks file for role/wordpress
+- name: update apt package
+  apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: create the directory
+  command: mkdir -p /var/www/html/wordpress
+
+- name: install required utilities
+  apt: 
+    name: 
+      - curl
+      - tar
+    state: present
+
+- name: download wordpress
+  get_url:
+    url: "{{wordpress_download_url}}"
+    dest: /tmp/wordpress.tar.gz
+    r: "{{
+
+- name: extract wordpress
+  unarchive:
+    src: /tmp/wordpress.tar.gz
+    dest: /var/www/html/
+    remote_src: true
+
+- name: set wordpress directory ownership
+  file:
+    path: /var/www/html/wordpress
+    owner: www-data
+    group: www-data
+    recurse: true
+
+- name: set wordpress permission
+  file:
+    path: /var/www/html/wordpress
+    state: directory
+    mode: "0755"
+
+- name: copy wp-config-sample.php file
+  copy:
+    src: /var/www/html/wordpress/wp-config-sample.php
+    dest: /var/www/html/wordpress/wp-config.php
+    remote_src: true
+
+- name: set database name
+  replace:
+    path: /var/www/html/wordpress/wp-config.php
+    regexp: 'database_name_here'
+    replace: "{{wordpress_db_name}}"
+
+- name: set database user
+  replace:
+    path: /var/www/html/wordpress/wp-config.php
+    regexp: 'username_here'
+    replace: "{{wordpress_db_user}}"
+
+- name: set database password
+  replace:
+    path: /var/www/html/wordpress/wp-config.php
+    regexp: "password_here"
+    replace: "{{mysql_user_password}}"
+
+
