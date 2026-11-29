@@ -19,7 +19,6 @@
   get_url:
     url: "{{wordpress_download_url}}"
     dest: /tmp/wordpress.tar.gz
-    r: "{{
 
 - name: extract wordpress
   unarchive:
@@ -39,6 +38,7 @@
     path: /var/www/html/wordpress
     state: directory
     mode: "0755"
+
 
 - name: copy wp-config-sample.php file
   copy:

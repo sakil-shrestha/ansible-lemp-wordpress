@@ -1,13 +1,35 @@
 #SPDX-License-Identifier: MIT-0
 ---
-- name: display nginx role execution
-  debug:
-    msg: "package: {{nginx_package}} and service: {{nginx_service}}"
+- name: install nginx
+  apt: 
+    name: "{{nginx_package}}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
 
-- name: register server ip address
-  command: ip a
-  register: server_ip
+- name: start and enable nginx
+  service:
+    name: "{{nginx_service}}"
+    state: started
+    enabled: true
 
-- name: display server ip
-  debug:
-    var: server_ip.stdout
+- name: copy the config file 
+  template:
+    src: wordpress.conf.j2
+    dest: /etc/nginx/sites-enabled/wordpress.conf
+    owner: root
+    group: root
+  notify: reload nginx
+
+- name: delete nginx default file
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: reload nginx
+
+- name: test nginx configuration
+  command:
+    argv:
+      - nginx
+      - -t
+  changed_when: false

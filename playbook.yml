@@ -12,6 +12,8 @@
         - php
 
     - role: nginx
+      tags:
+        - nginx
 
     - role: wordpress
       tags:

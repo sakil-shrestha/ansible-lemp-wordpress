@@ -5,4 +5,4 @@ mysql_package: mysql-server
 mysql_service: mysql
 mysql_database: wordpress_db
 mysql_user: wordpress_user
-mysql_user_host: localhost
+mysql_user_host: localhost  
