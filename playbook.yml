@@ -2,6 +2,8 @@
 - name: "deploying wordpress through lemp-stack"
   hosts: wordpress
   become: true
+  vars_files:
+    - group_vars/vault.yml
   roles:
     - role: mysql
       tags: 
