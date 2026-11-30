@@ -1,0 +1,29 @@
+---
+- name: block rescue and always
+  hosts: automationserver
+  become: true
+  tasks:
+    - name: demonstrate error handling
+      block:
+        - name: execute successful task
+          debug:
+            msg: "welcome to ansbible"
+
+        - name: error message
+          command: invalid command
+        
+        - name: this is skipped
+          debug:
+            msg: "deployment completed"
+
+      rescue:
+        - name: handle the failure
+          debug:
+            msg: "something went wrong. executing the recovery task"
+
+      always:
+        - name: execute always
+          debug:
+            msg: "deployment task finished"
+
+      

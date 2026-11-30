@@ -1,0 +1,16 @@
+---
+- name: error handling
+  hosts: automationserver
+  become: true
+  tasks:
+    - name: display welcome message
+      debug:
+        msg: "welcome to error handling "
+
+    - name: execute an invalid command
+      command: invalid command
+      ignore_errors: true
+
+    - name: display next message
+      debug:
+        msg: "this is next message"
